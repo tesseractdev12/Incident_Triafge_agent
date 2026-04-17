@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incident Triage Agent</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <span class="logo">⚡ Incident Triage Agent</span>
+      <button id="btn-new-incident" class="btn btn-primary">+ New Incident</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Left panel: incident list -->
+    <aside id="incident-list-panel">
+      <h2>Incidents</h2>
+      <ul id="incident-list"></ul>
+    </aside>
+
+    <!-- Right panel: agent console -->
+    <section id="agent-panel">
+      <div id="empty-state">
+        <p>Select an incident or create a new one to start triage.</p>
+      </div>
+
+      <div id="incident-detail" class="hidden">
+        <div id="incident-header"></div>
+        <div id="agent-console">
+          <h3>Agent Activity</h3>
+          <div id="step-feed"></div>
+        </div>
+        <div id="action-bar"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: new incident form -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <h2>Create Incident</h2>
+      <form id="incident-form">
+        <label>Title
+          <input type="text" name="title" placeholder="e.g. payment-service 500 errors spiking" required />
+        </label>
+        <label>Affected Service
+          <input type="text" name="service" placeholder="e.g. payment-service" required />
+        </label>
+        <label>Severity
+          <select name="severity">
+            <option value="p1">P1 — Critical</option>
+            <option value="p2" selected>P2 — High</option>
+            <option value="p3">P3 — Medium</option>
+          </select>
+        </label>
+        <label>Description
+          <textarea name="description" rows="4" placeholder="What are you seeing? Paste alert text, error messages, etc." required></textarea>
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel" class="btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Start Triage</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: approval gate -->
+  <div id="approval-overlay" class="hidden">
+    <div id="approval-modal">
+      <h2>Agent Requesting Approval</h2>
+      <div id="root-cause-box"></div>
+      <h3>Proposed Actions</h3>
+      <ul id="action-list"></ul>
+      <div class="modal-actions">
+        <button id="btn-reject" class="btn btn-danger">Reject All</button>
+        <button id="btn-approve" class="btn btn-primary">Approve &amp; Execute</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/ws.js"></script>
+  <script src="/static/js/components/incident-list.js"></script>
+  <script src="/static/js/components/agent-console.js"></script>
+  <script src="/static/js/components/approval-modal.js"></script>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
